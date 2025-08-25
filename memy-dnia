@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemyDnia</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin: 0; background: #f0f0f0; }
+  header { background: #ff6f61; color: white; padding: 20px; }
+  #meme-container { margin: 20px auto; max-width: 600px; }
+  img { max-width: 100%; border-radius: 8px; }
+  button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; border-radius: 5px; border: none; background: #ff6f61; color: white; }
+  footer { margin-top: 30px; font-size: 12px; color: #555; }
+  .ad-placeholder { background: #ddd; color: #333; padding: 15px; margin: 20px auto; max-width: 600px; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MemyDnia</h1>
+</header>
+
+<div id="meme-container">
+  <img id="meme" src="" alt="Losowy meme">
+</div>
+
+<button onclick="newMeme()">Pokaż nowy meme</button>
+
+<!-- Miejsce na reklamy / affiliate -->
+<div class="ad-placeholder">
+  Tu możesz wstawić kod AdSense lub link afiliacyjny
+</div>
+
+<footer>
+  Strona w pełni darmowa. Udostępnij znajomym!
+</footer>
+
+<script>
+const memes = [
+  "https://i.imgur.com/3pJdR9Y.jpg",
+  "https://i.imgur.com/1F1H3pL.jpg",
+  "https://i.imgur.com/0YvXfPO.jpg",
+  "https://i.imgur.com/Dh0ZqjT.jpg",
+  "https://i.imgur.com/4Z6l7QS.jpg"
+];
+
+function newMeme() {
+  const memeImg = document.getElementById("meme");
+  const randomIndex = Math.floor(Math.random() * memes.length);
+  memeImg.src = memes[randomIndex];
+}
+
+// Załaduj pierwszy meme automatycznie
+newMeme();
+</script>
+
+</body>
+</html>
